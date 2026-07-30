@@ -36,35 +36,6 @@ The implementation uses DOcplex to build a MILP model solved by IBM ILOG CPLEX.
 > **📖 Detailed Formulation:**
 > For the complete and rigorous mathematical formulation, including all exact equations, sets, parameters, decision variables, and constraint logic, please refer to the detailed documentation in [docs/mathematical_model.md](docs/mathematical_model.md).
 
-### Sets
-
-* $I$: Set of all task IDs.
-* $A$: Set of task-type pairs $(i, j)$, where $i \in I$ and $j$ is the task type (e.g., `Shoot`, `Download`, `Remove`, `Track`, `Turn`).
-* $G$: Set of activity groups.
-* $B_g$: Set of task-type pairs belonging to group $g$, where $g \in G$ and $B_g \subseteq A$.
-* $TW$: Set of track window contact IDs.
-* $DW$: Set of download window contact IDs.
-
-### Parameters
-
-* $S_i$: Earliest start time or fixed start time for task $i \in I$.
-* $E_i$: Latest end time or deadline for task $i \in I$.
-* $D_i$: Duration of task $i \in I$.
-* $C_i$: Memory consumption/generation parameter (positive for `Shoot`, negative for `Remove`).
-* $TS_w, TE_w$: Start and end times of track window $w \in TW$.
-* $DS_w, DE_w$: Start and end times of download window $w \in DW$.
-* $M$: Big-M constant (sufficiently large positive number derived from maximum time horizons).
-* $N$: Total number of tasks ($|I|$).
-* $\epsilon$: Small objective weight penalty parameter.
-
-### Decision Variables
-
-* $x_{i,j} \in \{0, 1\}$: Binary variable indicating whether task $(i, j) \in A$ is executed ($1$) or not ($0$).
-* $y_{i,j} \in [S_i, E_i - D_i]$: Continuous variable representing the start time of task $i$ for flexible task types ($j \in \{$ `Download`, `Remove`$\}$).
-* $z_i \in [0, 500]$: Continuous variable representing the memory state at task $i$ (for `Shoot` tasks).
-* $v_{i,w} \in \{0, 1\}$: Binary variable indicating whether `download` task $i$ ($(i, \text{Download}) \in A$) is assigned to download window $w \in DW$.
-* $p_{i,i'} \in \{0, 1\}$: Binary sequencing variable between task $i$ and task $i'$ ($i \neq i'$), equal to $1$ if task $i$ finishes before or at the start of task $i'$.
-
 ### Objective Function
 
 Maximize the total number of successfully executed tasks, penalized slightly by the start times of flexible tasks to eliminate unnecessary schedule delays:
