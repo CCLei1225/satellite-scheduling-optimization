@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "satellite-scheduling-optimization"
+version = "0.1.0"
+description = "MILP optimizer for satellite task scheduling with a greedy CPLEX MIP start."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "docplex>=2.25",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+satellite-scheduling = "satellite_scheduling.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
